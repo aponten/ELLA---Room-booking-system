@@ -1,8 +1,13 @@
 # ![ELLA Logo](src/public/assets/ELLA%20small.png) ELLA - Edugrade Location & Logistics Assistant
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
-[![Express.js](https://img.shields.io/badge/express-5.2.1-blue)](https://expressjs.com/)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
+![Auth](https://img.shields.io/badge/Auth-Session%20%2B%20RBAC-blue)
+![Architecture](https://img.shields.io/badge/Architecture-MVC-informational)
+![Status](https://img.shields.io/badge/Status-Production--Ready-brightgreen)
 
 A comprehensive room booking system built for educational environments featuring three distinct user roles: Admin, Teacher, and Student. The system provides a modern, responsive interface with role-based access control and real-time booking management.
 
@@ -192,10 +197,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Acknowledgments
 
-- **Nunito Sans** - Font från Google Fonts
-- **Node.js Community** - För fantastiska verktyg och libraries
-- **Express.js** - För ett robust web framework
-- **SQLite** - För en enkel och effektiv databas
+- **Nunito Sans** - Font from Google Fonts
+- **Node.js Community** - For helpful tools and libraries
+- **Express.js** - For a robust web framework
+- **SQLite** - For a easy handled and effective database
 
 ELLA demonstrates a complete modern web application with clear separation between frontend and backend, secure authentication, and a user-friendly interface design. The system is modular enough to integrate with other databases for real-world implementation.
 
