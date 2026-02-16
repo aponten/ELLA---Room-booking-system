@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <script defer type="module" src="./admin.js"></script>
+  <title>ella | Admin</title>
+</head>
+
+<body>
+  <header class="top-header">
+    <img class="top-logo" src="../assets/ELLA header.png" alt="Logo small" />
+    <div class="user-actions">
+      <div class="user-box">
+        <span class="user-icon" aria-hidden="true">👤</span>
+        <span class="user-label" id="username"></span>
+        <span class="user-role admin" id="user-role">Admin</span>
+      </div>
+      <button class="logout-btn" id="logout-btn">Logga ut</button>
+    </div>
+  </header>
+
+  <main class="admin-layout">
+    <h1 class="visually-hidden">Adminpanel – hantering av rum, bokningar och användare</h1>
+
+    <aside class="admin-sidebar">
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" data-panel="dashboard">
+          <span class="sidebar-icon">📊</span>
+          <span class="sidebar-label">Översikt</span>
+        </button>
+        <button class="sidebar-item" data-panel="rooms">
+          <span class="sidebar-icon">🚪</span>
+          <span class="sidebar-label">Rum</span>
+        </button>
+        <button class="sidebar-item" data-panel="bookings">
+          <span class="sidebar-icon">📅</span>
+          <span class="sidebar-label">Bokningar</span>
+        </button>
+        <button class="sidebar-item" data-panel="users">
+          <span class="sidebar-icon">👥</span>
+          <span class="sidebar-label">Användare</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ADMIN CONTENT -->
+    <div class="admin-content">
+
+      <!-- OVERVIEW PANEL -->
+      <section class="admin-panel active" id="overview-panel" data-panel="overview-panel">
+        <h2>Översikt</h2>
+
+        <div class="summary-grid">
+          <div class="summary-card">Totalt antal rum: <strong id="summary-total-rooms">0</strong></div>
+          <div class="summary-card">Lediga rum: <strong id="summary-available-rooms">0</strong></div>
+          <div class="summary-card">Aktiva bokningar: <strong id="summary-active-bookings">0</strong></div>
+          <div class="summary-card">Totala bokningar: <strong id="summary-total-bookings">0</strong></div>
+        </div>
+      </section>
+
+      <!-- ROOM PANEL -->
+      <section class="admin-panel" data-panel="rooms-panel" style="display:none;">
+
+        <div class="room-header-row">
+          <h2>Rum</h2>
+          <button class="add-room-btn" id="add-room-btn">+ Lägg till rum</button>
+        </div>
+
+        <div id="student-room-list"></div>
+
+
+      </section>
+
+      <!-- BOOKING PANEL -->
+      <section class="admin-panel" data-panel="bookings-panel" style="display:none;">
+        <div class="booking-header">
+          <div class="header-top">
+            <h2>Bokningshantering</h2>
+          </div>
+
+          <div class="booking-tabs">
+            <button class="tab-btn active" id="tab-upcoming">Kommande</button>
+            <button class="tab-btn" id="tab-history">Historik</button>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="show-cancelled" />
+              Visa avbokade
+            </label>
+          </div>
+        </div>
+
+        <div class="booking-scroll" id="admin-booking-list">
+          <p>Laddar bokningar...</p>
+        </div>
+      </section>
+
+      <!-- USER PANEL -->
+      <section class="user-management" data-panel="users-panel" style="display:none;">
+        <div class="section-header">
+          <h2>Översikt Användare</h2>
+          <button id="createUserBtn" class="btn-primary">+ Skapa ny användare</button>
+        </div>
+
+        <div class="user-filter-bar">
+          <div class="filter-inputs">
+            <select id="userRoleFilter">
+              <option value="all">Alla roller</option>
+              <option value="student">Student</option>
+              <option value="teacher">Lärare</option>
+              <option value="admin">Admin</option>
+            </select>
+
+            <input type="text" id="userSearch" placeholder="Sök användare..." />
+          </div>
+
+          <button id="resetFiltersBtn" class="btn-reset" title="Återställ filter">
+            🔄 Återställ
+          </button>
+        </div>
+
+        <div id="userList"></div>
+      </section>
+
+
+      <!-- MODAL: BOOKING -->
+      <div class="modal-backdrop" id="booking-modal" hidden role="dialog" aria-modal="true"
+        aria-labelledby="booking-title">
+
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" id="modal-close" aria-label="Stäng dialog">×</button>
+          <h3 id="booking-title">Boka rum</h3>
+          <p id="modal-room-label"></p>
+
+          <form id="booking-form">
+            <label for="booking-date">Datum</label>
+            <input type="date" id="booking-date" name="date" required />
+
+            <label for="start-hour">Starttid</label>
+            <select id="start-hour" name="start_hour" required>
+              <option value="">Välj starttid</option>
+              <option value="08">08:00</option>
+              <option value="09">09:00</option>
+              <option value="10">10:00</option>
+              <option value="11">11:00</option>
+              <option value="12">12:00</option>
+              <option value="13">13:00</option>
+              <option value="14">14:00</option>
+              <option value="15">15:00</option>
+              <option value="16">16:00</option>
+            </select>
+
+            <label>Längd</label>
+            <div class="booking-grid">
+              <div class="time-slot" data-hours="2">2h</div>
+              <div class="time-slot" data-hours="4">4h</div>
+              <div class="time-slot" data-hours="6">6h</div>
+              <div class="time-slot" data-hours="8">8h</div>
+            </div>
+
+            <label for="notes">Anteckning</label>
+            <textarea id="notes" name="notes" rows="3"></textarea>
+
+            <button type="submit">Bekräfta bokning</button>
+          </form>
+        </div>
+      </div>
+
+
+    </div>
+  </main>
+</body>
+
+</html>

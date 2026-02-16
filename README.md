@@ -1,100 +1,206 @@
-# .NET25: Fullstack
+# ![ELLA Logo](src/public/assets/ELLA%20small.png) ELLA - Edugrade Location & Logistics Assistant
 
-Ett projekt där vi skapar en server och klient, i formen av en Node server som
-tillhandahåller en vanlig webbsida.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
+![Auth](https://img.shields.io/badge/Auth-Session%20%2B%20RBAC-blue)
+![Architecture](https://img.shields.io/badge/Architecture-MVC-informational)
+![Status](https://img.shields.io/badge/Status-Production--Ready-brightgreen)
 
-## Hur allt fungerar
+A comprehensive room booking system built for educational environments featuring three distinct user roles: Admin, Teacher, and Student. The system provides a modern, responsive interface with role-based access control and real-time booking management.
 
-Innan utveckling påbörjas ska **node** och **npm** installeras, och följande
-kommand ska köras:
+> 📸 **[View Screenshots](docs/SCREENSHOTS.md)** to see the application in action!  
+> 🚀 **[Quick Start Guide](docs/QUICKSTART.md)** - Get up and running in 5 minutes!
 
+## 📋 Table of Contents
+
+- [Features Overview](#features-overview)
+- [Technology Stack](#technology-stack)
+- [Security](#security)
+- [UI/UX Features](#uiux-features)
+- [Technical Highlights](#technical-highlights)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [License](#license)
+- [Authors](#authors)
+
+## Features Overview
+
+### Booking Management
+* Book study rooms with date selection, start time, and duration (2h, 4h, 6h, or 8h)
+* Cancel active bookings
+* View bookings categorized as "Upcoming" and "History"
+* Filter out cancelled bookings via checkbox
+* Validation prevents bookings on weekends and after 7:00 PM
+
+### Room Administration (Admin)
+* Create new rooms with name, type, capacity, floor, and equipment
+* Edit existing rooms
+* Delete rooms with safety confirmation
+* Dashboard shows available/occupied rooms
+
+### User Management (Admin)
+* Create users with name, email, password, and role
+* Edit user information
+* Delete users
+* Search for users via search field
+* Filter users by role (Student/Teacher/Admin)
+* Dropdown for quick access to specific users
+
+### Dashboard & Statistics (Admin)
+* Total rooms and available rooms count
+* Active bookings and total bookings statistics
+* Real-time updates on changes
+
+## Technology Stack
+* **Frontend:** HTML5, CSS3 (with CSS variables), Vanilla JavaScript
+* **Backend:** Node.js with Express
+* **Database:** SQLite3
+* **Authentication:** Session-based with cookies and scrypt for password hashing
+* **Architecture:** MVC structure with middleware for authentication and authorization
+
+
+## Security
+* Role-Based Access Control (RBAC) – each role has specific permissions
+* Password hashing with scrypt
+* Session management with automatic cleanup of expired sessions
+* Protected API endpoints – requires authentication
+* Input validation on both frontend and backend
+ 
+## UI/UX Features
+* Responsive design – works on desktop, tablet, and mobile
+* Toast notifications for action feedback
+* Modal dialogs for bookings and forms with nudge animation on invalid input
+* Confirmation dialogs for user/room deletion
+* Dark mode support via CSS variables
+* Accessibility features with semantic HTML and ARIA attributes
+
+## Technical Highlights
+* **Modular JavaScript** – code is organized into reusable components (BookingModal, UserModal, RoomModal)
+* **API Wrapper** – centralized handling of all API calls
+* **Error Handling** – translation of technical error messages to user-friendly text
+* **State Management** – local management of users, rooms, and bookings with filtering
+* **Optimized Rendering** – efficient UI updates based on filter selections
+
+## Getting Started
+
+### Prerequisites
+* Node.js (v18 or higher recommended)
+* npm
+
+### Installation
+
+1. Clone the repository
 ```bash
-npm init
-npm install express --save
+git clone https://github.com/discovicke/ella-room-booking-system.git
+cd ella-room-booking-system
 ```
 
-Och för den som vill:
-
+2. Install dependencies
 ```bash
-npm install nodemon --save-dev
+npm install
 ```
 
-Uppladdning via commits och push fungerar som det brukar!
+3. The database will be automatically created and seeded on first run
 
-## Begränsningar
+4. Start the server
+```bash
+npm start
+```
 
-- Inga bibliotek eller tredjepartskod får användas, all HTML, CSS och JavaScript
-  ska skrivas för hand, med undantaget att [Express](https://expressjs.com/) och
-  [nodemon](https://www.npmjs.com/package/nodemon) ska användas såklart!
+5. Open your browser and navigate to:
+```
+http://localhost:80
+```
 
-- Inga externa resurser får användas, eventuella typsnitt, bilder, ljudfiler,
-  videor och så vidare ska finnas i detta GitHub repo och tillhandahållas av
-  Node servern så att klienten kommer åt dem
+### Demo Accounts
 
-- Det ska finnas **en** `package.json` i hela projektet, och den ska vara
-  bredvid den här README filen, inte under någon annan mapp
+For testing purposes, the following accounts are pre-configured:
 
-- **Alla** API endpoints som skapas på servern **ska anropas** av klienten
+| Email                 | Password   | Role |
+|-----------------------|------------|------|
+| admin@edugrade.com    | lösen123   | Admin |
+| larare@edugrade.com   | lösen123 | Teacher |
+| elev@edu.edugrade.com | lösen123     | Student |
 
-- Servern ska gå att starta via `npm start` utan extra argument, filredigering
-  eller krav på att något annat ska vara igång
+## 📡 API Overview
 
-- Det ska gå att navigera till [localhost](http://localhost) utan att få `404`
-  (_vi ska alltså inte behöva navigera till
-  [localhost/index.html](http://localhost/index.html) eller motsvarande_)
+The application exposes a RESTful API with the following main endpoints:
 
-## Godkänt
+### Authentication
+- `POST /api/login` - User login
+- `POST /api/logout` - User logout
+- `GET /api/me` - Get current user
 
-För den här uppgiften finns det inga tester, utan det gäller att skapa följande:
+### Bookings
+- `GET /api/bookings` - Get all bookings (filtered by role)
+- `POST /api/bookings` - Create a new booking
+- `DELETE /api/bookings/:id` - Cancel a booking
 
-- En **Node server** som använder **Express** och:
+### Rooms
+- `GET /api/rooms` - Get all rooms
+- `POST /api/rooms` - Create a room (Admin only)
+- `PUT /api/rooms/:id` - Update a room (Admin only)
+- `DELETE /api/rooms/:id` - Delete a room (Admin only)
 
-  - Tillhandahåller statiska filer för klienten (_index.html, styles.css osv_)
+### Users
+- `GET /api/users` - Get all users (Admin only)
+- `POST /api/users` - Create a user (Admin only)
+- `PUT /api/users/:id` - Update a user (Admin only)
+- `DELETE /api/users/:id` - Delete a user (Admin only)
 
-  - Lyssnar på port `80`
+All API endpoints require authentication via session cookies, except for the login endpoint.
 
-  - Har ett **REST** API med minst:
-    - en `GET`
-    - en `POST`
-    > ⚠️ **OBS**: Båda ska vara för samma resurs (med samma URL) om det endast
-    > finns **en** GET och **en** POST i hela API:et!
+## Project Structure
 
-<br>
+```
+src/
+├── modules/          # Feature modules (auth, bookings, rooms, users)
+├── middleware/       # Authentication and authorization
+├── public/          # Frontend assets and pages
+│   ├── components/  # Reusable UI components
+│   ├── pages/       # Role-specific pages
+│   └── utils/       # Frontend utilities
+├── db/              # Database connection
+└── utils/           # Backend utilities
+```
 
-- En **klient** (_dvs själva webbsidan_) som:
+## Contributing
 
-  - Består av **minst** (_men gärna fler om många sidor önskas_):
-    - `index.html` (som ska vara åtkomlig via endast `/`, inte bara
-      `/index.html`)
-    - `styles.css`
-    - `index.js`
-    > 💡**Tips**: Placera dessa filer under en `public` mapp som i de senare
-    > uppgifterna, och använd
-    > [static files](https://expressjs.com/en/starter/static-files.html) för att
-    > leverera dem till webben automatiskt!
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-  - Anropar och användare datan från alla endpoints i **REST** API:et via
-    `fetch`
+## License
 
-## Väl Godkänt
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-Utöver kraven för godkänt behövs följande för att få **VG**:
+## Developers
 
-- Ha ett automatiskt mörkt tema baserat på webbläsarinställningar
+**Viktor Johansson**
+- LinkedIn: [linkedin.com/in/viktorjohansson96](https://www.linkedin.com/in/viktorjohansson96/)
+- GitHub: [@discovicke](https://github.com/discovicke)
 
-- Fungera på både mobila enheter liksom vanliga datorer, dvs alla olika
-  skärmstorlekar ska fungera inom en rimlig marginal utan att webbsidan går
-  sönder
+**Christian Gennari**
+- LinkedIn: [linkedin.com/in/christiangennari](https://linkedin.com/in/christiangennari)
+- GitHub: [@Christian-Gennari](https://github.com/Christian-Gennari)
 
-- En egen 404 sida som passar in med resten av sidan
+**Marcus Lööv**
+- LinkedIn: [linkedin.com/in/marcus-lof-a64888382](https://www.linkedin.com/in/marcus-l%C3%B6f-a64888382)
+- GitHub: [@LeafMaster1](https://github.com/LeafMaster1)
 
-- Uppfyller följande krav från kursplanen:
+**André Pontén**
+- LinkedIn: [linkedin.com/in/andreponten](https://linkedin.com/in/andreponten)
+- GitHub: [@aponten](https://github.com/aponten)
+---
 
-  - med gott resultat utveckla i HTML5 och tar tydlig hänsyn till
-    tillgänglighet, semantik och kompatibilitet
+## Acknowledgments
 
-  - med gott resultat utveckla i CSS3 för att omsätta designkrav i praktiken och
-    tar tydlig hänsyn till anpassning för olika enheter och kompatibilitet.
+- **Nunito Sans** - Font from Google Fonts
+- **Node.js Community** - For helpful tools and libraries
+- **Express.js** - For a robust web framework
+- **SQLite** - For a easy handled and effective database
 
-  - Eleven tar dessutom tydligt hänsyn till tillgänglighet, semantik,
-    kompatibilitet och anpassning för olika enheter
+ELLA demonstrates a complete modern web application with clear separation between frontend and backend, secure authentication, and a user-friendly interface design. The system is modular enough to integrate with other databases for real-world implementation.
+
